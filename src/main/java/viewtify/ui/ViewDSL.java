@@ -126,8 +126,8 @@ public class ViewDSL extends Tree<UserInterfaceProvider, ViewDSL.UINode> impleme
      * @param provider A child UI provider.
      * @param containerAttributes Attributes for container UI.
      */
-    protected final void $(Variable<? extends UserInterfaceProvider> provider, Consumer<UINode>... containerAttributes) {
-        $(() -> new Pane(), provider.observing().skipNull().map(I::list), containerAttributes);
+    protected final void $(Variable<? extends UserInterfaceProvider<? extends Node>> provider, Consumer<UINode>... containerAttributes) {
+        $(() -> new Pane(), provider.observing().skipNull().map(value -> I.list(value)), containerAttributes);
     }
 
     /**
