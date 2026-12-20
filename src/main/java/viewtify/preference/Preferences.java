@@ -24,7 +24,6 @@ import java.util.function.IntSupplier;
 import java.util.function.LongSupplier;
 
 import javafx.collections.ObservableList;
-
 import kiss.Extensible;
 import kiss.I;
 import kiss.Model;
@@ -33,6 +32,7 @@ import kiss.Signal;
 import kiss.Storable;
 import kiss.Variable;
 import kiss.WiseFunction;
+import psychopath.Locator;
 import viewtify.Theme;
 import viewtify.Viewtify;
 import viewtify.ui.view.AppearanceSetting;
@@ -194,7 +194,7 @@ public abstract class Preferences implements Storable<Preferences>, Extensible {
      */
     @Override
     public final Path locate() {
-        return Viewtify.UserPreference.exact().file(getClass().getName() + ".json").asJavaPath();
+        return Viewtify.UserPreference.or(Locator.directory(".preferences")).file(getClass().getName() + ".json").asJavaPath();
     }
 
     /**

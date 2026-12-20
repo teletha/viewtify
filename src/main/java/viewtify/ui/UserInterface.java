@@ -21,7 +21,6 @@ import javafx.beans.property.ReadOnlyProperty;
 import javafx.scene.Node;
 import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
-
 import kiss.Disposable;
 import kiss.I;
 import kiss.Managed;
@@ -30,6 +29,7 @@ import kiss.Singleton;
 import kiss.Storable;
 import kiss.WiseConsumer;
 import kiss.WiseRunnable;
+import psychopath.Locator;
 import viewtify.Viewtify;
 import viewtify.keys.Key;
 import viewtify.ui.helper.AnimateHelper;
@@ -298,7 +298,7 @@ public class UserInterface<Self extends UserInterface<Self, W>, W extends Node> 
          */
         @Override
         public Path locate() {
-            return Viewtify.UserPreference.get().file(Preference.class.getName() + ".json").asJavaPath();
+            return Viewtify.UserPreference.or(Locator.directory(".preferences")).file(Preference.class.getName() + ".json").asJavaPath();
         }
     }
 }
